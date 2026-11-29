@@ -3,8 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Melchi — We build AI that does the work</title>
+<title>Melchi — AI Agency</title>
+<meta name="description" content="Your AI agency. We design, set up, and manage AI employees that answer your phones, handle your inbox, and follow up on leads.">
+<link rel="canonical" href="https://melchi.io/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#06120c">
+<meta property="og:title" content="Melchi — AI Agency">
+<meta property="og:description" content="Your AI agency. We design, set up, and manage AI employees that answer your phones, handle your inbox, and follow up on leads.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://melchi.io/">
+<meta property="og:site_name" content="Melchi">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Melchi — AI Agency">
+<meta name="twitter:description" content="Your AI agency. We design, set up, and manage AI employees that answer your phones, handle your inbox, and follow up on leads.">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://melchi.io/",
+      "url": "https://melchi.io/",
+      "name": "Melchi — AI Agency",
+      "description": "Your AI agency. We design, set up, and manage AI employees that answer your phones, handle your inbox, and follow up on leads.",
+      "isPartOf": { "@type": "WebSite", "name": "Melchi", "url": "https://melchi.io" }
+    },
+    {
+      "@type": "Organization",
+      "name": "Melchi",
+      "url": "https://melchi.io",
+      "email": "hello@melchi.io"
+    }
+  ]
+}
+</script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -13,9 +47,6 @@
     --ink2: rgba(248,255,251,0.78);
     --ink3: rgba(248,255,251,0.5);
     --paper: #06120c;
-    --paper2: #0d1f17;
-    --panel: #11281e;
-    --panel2: #173324;
     --accent: #6ee7a8;
     --accent-strong: #34d399;
     --accent-soft: rgba(110,231,168,0.13);
@@ -25,9 +56,7 @@
     --shadow: 0 20px 60px rgba(2, 8, 6, 0.45);
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
+  html { scroll-behavior: smooth; }
 
   body {
     font-family: 'Manrope', sans-serif;
@@ -43,11 +72,16 @@
     overflow-x: hidden;
   }
 
-  /* NAV */
+  ::selection { background: rgba(110,231,168,0.35); color: var(--ink); }
+
   nav {
     position: sticky;
     top: 0;
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    flex-wrap: wrap;
     padding: 1rem clamp(1rem, 4vw, 3rem);
     background: rgba(4,13,9,0.72);
     backdrop-filter: blur(16px);
@@ -64,7 +98,15 @@
     letter-spacing: -0.02em;
   }
 
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links {
+    display: flex;
+    gap: 1rem 1.35rem;
+    list-style: none;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-left: auto;
+  }
+
   .nav-links a {
     text-decoration: none;
     color: var(--ink2);
@@ -73,6 +115,7 @@
     letter-spacing: 0.02em;
     transition: color 0.2s;
   }
+
   .nav-links a:hover { color: var(--accent-strong); }
 
   .nav-cta {
@@ -84,12 +127,17 @@
     transition: transform 0.2s, background 0.2s !important;
     box-shadow: 0 10px 24px rgba(52,211,153,0.26);
   }
+
   .nav-cta:hover {
     background: var(--accent-strong) !important;
     transform: translateY(-1px);
   }
 
-  /* PAGE CONTENT */
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
   .page-content {
     width: min(1240px, calc(100% - 2.2rem));
     margin: 1.4rem auto 2rem;
@@ -116,28 +164,15 @@
     background-size: 72px 72px;
   }
 
-  /* MAIN ROW */
-  .main-row {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 0;
+  .hero,
+  .block,
+  .bottom-strip {
     position: relative;
     z-index: 1;
-    min-height: clamp(480px, 64vh, 700px);
   }
 
-  /* HERO LEFT */
-  .hero-left {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+  .hero {
     padding: clamp(2rem, 4.5vw, 4.2rem);
-    animation: fadeUp 0.8s ease-out both;
-  }
-
-  .hero-panel {
-    position: relative;
-    z-index: 1;
     border-bottom: 1px solid var(--border);
     background:
       radial-gradient(700px 260px at 80% 0%, rgba(247,198,106,0.08), transparent 65%),
@@ -145,7 +180,9 @@
   }
 
   .hero-tag {
-    display: inline-flex; align-items: center; gap: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     border: 1px solid rgba(110,231,168,0.34);
     background: var(--accent-soft);
     border-radius: 999px;
@@ -153,15 +190,17 @@
     font-size: 0.72rem;
     font-weight: 700;
     color: var(--accent);
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.5rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     width: fit-content;
+    max-width: 100%;
   }
 
   .hero-dot {
     width: 6px; height: 6px; border-radius: 50%;
     background: var(--accent);
+    flex: 0 0 auto;
     animation: blink 1.8s infinite;
   }
 
@@ -170,92 +209,59 @@
     50% { opacity: 0.3; }
   }
 
-  @keyframes fadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
   h1 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(2.2rem, 4.4vw, 4rem);
-    line-height: 1;
+    font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+    line-height: 0.98;
     letter-spacing: -0.03em;
     color: var(--ink);
-    margin-bottom: 1.2rem;
-    max-width: 10ch;
-  }
-
-  h1 em {
-    font-style: normal;
-    color: var(--accent-strong);
-    text-shadow: 0 0 28px rgba(52,211,153,0.35);
+    margin-bottom: 1.15rem;
+    max-width: 11em;
   }
 
   .hero-sub {
-    font-size: 1rem;
+    font-size: 1.08rem;
     color: var(--ink2);
-    max-width: 62ch;
+    max-width: 44rem;
     font-weight: 500;
-    line-height: 1.72;
-    margin-bottom: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-sub strong {
+    color: var(--ink);
+    font-weight: 700;
   }
 
   .hero-actions {
     display: flex;
-    gap: 0.9rem;
+    gap: 0.75rem;
     align-items: center;
     flex-wrap: wrap;
-    margin: 1.2rem 0 1.8rem;
+    margin: 1.45rem 0 0.9rem;
   }
 
-  .hero-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(120px, 1fr));
-    gap: 0.75rem;
-    max-width: 520px;
-  }
-
-  .metric {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 0.8rem;
-    background: rgba(9,26,18,0.62);
-  }
-
-  .metric-value {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.15rem;
+  .btn-primary, .btn-secondary {
+    text-decoration: none;
+    border-radius: 999px;
     font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--accent);
-  }
-
-  .metric-label {
-    font-size: 0.75rem;
-    color: var(--ink3);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-top: 0.2rem;
+    font-size: 0.92rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 46px;
+    text-align: center;
+    transition: transform 0.18s, box-shadow 0.18s, background 0.2s, border-color 0.2s, color 0.2s;
   }
 
   .btn-primary {
     background: linear-gradient(120deg, var(--accent), var(--accent-strong));
     color: var(--paper);
-    text-decoration: none;
-    padding: 0.78rem 1.45rem;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    transition: transform 0.18s, box-shadow 0.18s;
-    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.78rem 1.4rem;
     box-shadow: 0 14px 26px rgba(52,211,153,0.25);
   }
+
   .btn-primary:hover {
     transform: translateY(-2px);
     box-shadow: 0 18px 34px rgba(52,211,153,0.3);
@@ -263,38 +269,48 @@
 
   .btn-secondary {
     color: var(--ink2);
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 700;
-    display: inline-flex; align-items: center; gap: 0.4rem;
     border: 1px solid var(--border);
     padding: 0.78rem 1.2rem;
-    border-radius: 999px;
-    transition: all 0.2s;
     background: rgba(12,29,20,0.4);
   }
+
   .btn-secondary:hover {
     color: var(--ink);
     border-color: rgba(248,255,251,0.28);
     background: rgba(14,34,23,0.76);
   }
 
-  /* PRODUCTS RIGHT */
-  .products-right {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: clamp(2.4rem, 4.5vw, 4.2rem);
-    border-left: 1px solid var(--border);
-    animation: fadeUp 0.9s ease-out both;
-    animation-delay: 0.06s;
+  .reassure {
+    color: var(--ink2);
+    font-size: 0.92rem;
+    max-width: 44rem;
+    font-weight: 600;
   }
 
-  .section-header {
-    display: flex; align-items: baseline; justify-content: space-between;
-    margin-bottom: 1.25rem;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 1rem;
+  .reassure a,
+  .fine a,
+  .about-item-value a,
+  .card-links a,
+  .text-link {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .reassure a:hover,
+  .fine a:hover,
+  .about-item-value a:hover,
+  .card-links a:hover,
+  .text-link:hover { color: var(--accent-strong); }
+
+  .block {
+    padding: clamp(1.8rem, 3.6vw, 2.9rem) clamp(1.2rem, 4vw, 4.2rem);
+    border-top: 1px solid var(--border);
+    background: linear-gradient(160deg, rgba(10,25,18,0.84), rgba(8,20,15,0.92));
+  }
+
+  .block:nth-of-type(even) {
+    background: linear-gradient(160deg, rgba(9,22,16,0.93), rgba(8,20,14,0.96));
   }
 
   .section-label {
@@ -303,258 +319,216 @@
     text-transform: uppercase;
     color: var(--ink3);
     font-weight: 700;
+    margin-bottom: 0.55rem;
   }
 
   h2 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
     color: var(--ink);
+    margin-bottom: 0.7rem;
+    max-width: 20em;
   }
 
-  .products-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .product-card {
-    background:
-      linear-gradient(155deg, rgba(20,44,32,0.92), rgba(13,28,21,0.9));
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 1.5rem;
-    text-decoration: none;
-    color: inherit;
-    display: flex; flex-direction: column;
-    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-  }
-
-  .product-card::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, transparent, var(--accent-strong), transparent);
-    transform: scaleX(0);
-    transition: transform 0.3s;
-  }
-
-  .product-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(110,231,168,0.45);
-    box-shadow: 0 18px 36px rgba(3,13,9,0.4);
-  }
-
-  .product-card:active {
-    transform: translateY(-2px) scale(0.995);
-  }
-
-  .product-card:hover::before { transform: scaleX(1); }
-
-  .product-badge {
-    display: inline-flex;
-    align-items: center;
-    border-radius: 999px;
-    padding: 0.24rem 0.7rem;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-    width: fit-content;
-  }
-
-  .badge-live { background: rgba(110,231,168,0.16); color: var(--accent); border: 1px solid rgba(110,231,168,0.32); }
-
-  .product-name {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.35rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    margin-bottom: 0.45rem;
-  }
-
-  .product-desc {
-    font-size: 0.92rem;
+  .lead {
     color: var(--ink2);
+    max-width: 62ch;
     font-weight: 500;
     line-height: 1.7;
-    flex: 1;
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
   }
 
-  .product-link {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--accent);
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    width: fit-content;
-    padding: 0.58rem 0.92rem;
-    border-radius: 999px;
-    border: 1px solid rgba(110,231,168,0.35);
-    background: rgba(18,45,32,0.72);
-    transition: transform 0.14s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
-  }
-
-  .product-link:hover {
-    background: rgba(26,61,43,0.92);
-    border-color: rgba(110,231,168,0.55);
-    box-shadow: 0 10px 20px rgba(5,20,13,0.35);
-    transform: translateY(-1px);
-  }
-
-  .product-link:active {
-    transform: translateY(1px) scale(0.98);
-    box-shadow: none;
-  }
-
-  .arrow { transition: transform 0.2s; }
-  .product-card:hover .arrow { transform: translateX(4px); }
-
-  .testimonials {
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: clamp(1.8rem, 3.6vw, 2.8rem) clamp(1.1rem, 4vw, 4.2rem);
-    position: relative;
-    z-index: 1;
-    background: linear-gradient(160deg, rgba(10,25,18,0.84), rgba(8,20,15,0.92));
-  }
-
-  .page-content > section.testimonials:nth-of-type(odd) {
-    background: linear-gradient(160deg, rgba(9,22,16,0.93), rgba(8,20,14,0.96));
-  }
-
-  .testimonials h2 {
-    display: flex;
-    align-items: center;
-    gap: 0.62rem;
-    margin-top: 1.6rem;
-    margin-bottom: 0.52rem;
-    font-size: clamp(1.05rem, 2vw, 1.38rem);
-  }
-
-  .testimonials h2:first-of-type {
-    margin-top: 0.4rem;
-  }
-
-  .testimonials h2::before {
-    content: '';
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, var(--accent-warm), var(--accent-strong));
-    box-shadow: 0 0 0 4px rgba(110,231,168,0.12);
-  }
-
-  .testimonials-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.2rem;
-  }
-
-  .testimonials-header h3 {
+  h3 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+    font-size: 1.12rem;
+    font-weight: 600;
     letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--ink);
   }
 
-  .testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.8rem;
-  }
-
-  .testimonial-card {
+  .service-card,
+  .employee-card,
+  .channel,
+  .industry-card,
+  .step,
+  .price-card {
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 1rem;
-    background: linear-gradient(150deg, rgba(18,42,31,0.86), rgba(10,24,18,0.9));
+    background: linear-gradient(155deg, rgba(20,44,32,0.92), rgba(13,28,21,0.9));
+    min-width: 0;
   }
 
-  .testimonial-quote {
-    color: var(--ink2);
-    line-height: 1.7;
-    font-size: 0.9rem;
-    margin-bottom: 0.85rem;
+  .service-wide {
+    padding: 1.2rem 1.15rem 1.2rem;
+    margin-bottom: 0.75rem;
+    border-color: rgba(110,231,168,0.32);
+    background:
+      radial-gradient(420px 180px at 100% 0%, rgba(110,231,168,0.14), transparent 70%),
+      linear-gradient(155deg, rgba(20,44,32,0.92), rgba(13,28,21,0.9));
   }
 
-  .testimonial-meta {
+  .service-wide h3 { margin-bottom: 0.4rem; font-size: 1.35rem; }
+
+  .service-wide .lead { margin-bottom: 1rem; }
+
+  .employee-grid,
+  .pair-grid,
+  .channel-grid,
+  .industry-grid,
+  .steps,
+  .price-grid {
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .employee-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .employee-card { grid-column: span 2; }
+
+  .employee-card,
+  .channel,
+  .industry-card {
+    padding: 1.05rem 1rem 1.1rem;
     display: flex;
     flex-direction: column;
-    gap: 0.04rem;
+    gap: 0.45rem;
   }
 
-  .testimonial-name {
-    color: var(--ink);
-    font-weight: 700;
-    font-size: 0.84rem;
+  .employee-card p,
+  .channel p,
+  .industry-card p,
+  .service-card p,
+  .price-card .price-note,
+  .step p {
+    color: var(--ink2);
+    font-weight: 500;
+    font-size: 0.94rem;
+    line-height: 1.55;
   }
 
-  .testimonial-role {
-    color: var(--ink3);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: 700;
+  .kicker {
     font-size: 0.68rem;
-    margin-bottom: 0.5rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--accent);
   }
 
-  .testimonials ul.product-desc {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.55rem 0.72rem;
-    list-style: none;
-    padding-left: 0 !important;
-    margin-bottom: 1.2rem;
-  }
-
-  .testimonials ul.product-desc li {
+  .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.9rem;
+    margin-top: auto;
+    padding-top: 0.35rem;
     font-size: 0.86rem;
+  }
+
+  .pair-grid { grid-template-columns: 1fr 1fr; }
+
+  .service-card {
+    padding: 1.15rem 1.1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .service-card h3 { font-size: 1.28rem; }
+
+  .service-card p { flex: 1; }
+
+  .block.highlight {
+    background:
+      radial-gradient(680px 240px at 92% 0%, rgba(247,198,106,0.12), transparent 62%),
+      linear-gradient(160deg, rgba(10,25,18,0.84), rgba(8,20,15,0.92));
+  }
+
+  .channel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .channel h3 { font-size: 1.05rem; }
+
+  .industry-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .industry-card { grid-column: span 2; }
+
+  .industry-card .kicker { color: var(--accent-warm); }
+
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .step { padding: 1.05rem 1rem 1.15rem; }
+
+  .step-num {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.55rem;
+  }
+
+  .step h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .price-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .price-card {
+    padding: 1.1rem 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    margin: 0.25rem 0 0.15rem;
+  }
+
+  .price-amount {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.7rem, 2.4vw, 2.15rem);
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .price-period {
     color: var(--ink2);
     font-weight: 600;
-    line-height: 1.4;
-    background: linear-gradient(145deg, rgba(20,47,34,0.9), rgba(10,24,18,0.92));
-    border: 1px solid rgba(248,255,251,0.12);
-    border-radius: 10px;
-    padding: 0.48rem 0.64rem;
+    font-size: 0.88rem;
   }
 
-  /* BOTTOM STRIP */
+  .fine {
+    margin-top: 1.15rem;
+    color: var(--ink2);
+    max-width: 68ch;
+    font-weight: 500;
+    line-height: 1.7;
+  }
+
+  .cta-block h2 { max-width: 16em; }
+
   .bottom-strip {
     border-top: 1px solid var(--border);
     background: rgba(9,23,16,0.95);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.2rem clamp(1.4rem, 4vw, 4.2rem);
-    gap: 2rem;
-    position: relative;
-    z-index: 1;
-  }
-
-  .about-items {
-    display: flex;
-    gap: 2.4rem;
-    align-items: center;
+    padding: 1.2rem clamp(1.2rem, 4vw, 4.2rem);
+    gap: 1.5rem;
     flex-wrap: wrap;
   }
 
-  .about-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-  }
+  .about-item { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
 
-  .about-item-label {
+  .about-item-label, .contact-inline-label {
     font-size: 0.62rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -563,10 +537,10 @@
   }
 
   .about-item-value {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--ink2);
-    font-weight: 500;
-    max-width: 70ch;
+    font-weight: 600;
+    line-height: 1.55;
   }
 
   .contact-inline {
@@ -576,123 +550,87 @@
     gap: 0.1rem;
   }
 
-  .contact-inline-label {
-    font-size: 0.62rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink3);
-    font-weight: 700;
-  }
-
   .contact-email {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 1rem;
     color: var(--accent);
     text-decoration: none;
-    transition: color 0.2s;
+    font-weight: 600;
   }
+
   .contact-email:hover { color: var(--accent-strong); }
 
-  #products,
-  #testimonials,
-  #about,
-  #contact,
-  #why,
-  #capabilities,
-  #use-cases,
-  #cta {
-    scroll-margin-top: 90px;
+  #services,
+  #front-office,
+  #industries,
+  #how,
+  #pricing,
+  #audit {
+    scroll-margin-top: 7.5rem;
   }
 
-  @keyframes targetFlash {
-    0% { box-shadow: 0 0 0 0 rgba(110,231,168,0); }
-    20% { box-shadow: 0 0 0 4px rgba(110,231,168,0.28); }
-    100% { box-shadow: 0 0 0 0 rgba(110,231,168,0); }
-  }
-
-  .target-flash {
-    animation: targetFlash 700ms ease-out;
-    border-radius: 12px;
-  }
-
-  @media (max-width: 1180px) {
-    .nav-email { display: none; }
+  @media (min-width: 981px) {
+    .employee-grid li:nth-child(n + 4),
+    .industry-grid li:nth-child(n + 4) {
+      grid-column: span 3;
+    }
   }
 
   @media (max-width: 980px) {
-    nav { padding: 0.8rem 1.2rem; }
-    .nav-links { display: none; }
-    .page-content {
-      width: calc(100% - 1.1rem);
-      margin: 0.55rem auto;
-      border-radius: 16px;
-    }
-    .main-row { grid-template-columns: 1fr; }
-    .hero-left { padding: 1.6rem 1.2rem; }
-        .hero-actions {
-          margin-bottom: 1.4rem;
-        }
-    .products-right {
-      padding: 1.4rem 1.2rem 1.6rem;
-      border-left: none;
-      border-top: 1px solid var(--border);
-    }
-    .hero-metrics {
-      grid-template-columns: repeat(2, minmax(100px, 1fr));
-      max-width: none;
-    }
-    .metric:last-child {
-      grid-column: span 2;
-    }
-    .bottom-strip {
-      padding: 1rem 1.2rem;
-      flex-wrap: wrap;
-      justify-content: flex-start;
-    }
-    .testimonials h2 {
-      margin-top: 1.3rem;
-    }
-    .testimonials ul.product-desc {
-      grid-template-columns: 1fr;
-    }
-    .testimonials-grid {
-      grid-template-columns: 1fr;
-    }
-    .contact-inline {
-      align-items: flex-start;
-    }
+    .employee-grid,
+    .industry-grid { grid-template-columns: 1fr 1fr; }
+    .employee-card,
+    .industry-card { grid-column: auto; }
+    .employee-grid li:last-child,
+    .industry-grid li:last-child { grid-column: 1 / -1; }
+    .channel-grid,
+    .steps,
+    .price-grid { grid-template-columns: 1fr 1fr; }
   }
 
-  @media (max-width: 580px) {
-    h1 {
-      max-width: none;
+  @media (max-width: 720px) {
+    .page-content {
+      width: calc(100% - 1.1rem);
+      margin: 0.55rem auto 1rem;
+      border-radius: 16px;
     }
-    .hero-tag {
-      font-size: 0.65rem;
-    }
-    .hero-sub {
-      font-size: 0.92rem;
-    }
-    .hero-metrics {
-      grid-template-columns: 1fr;
-    }
-    .metric:last-child {
-      grid-column: auto;
-    }
+    .hero { padding: 1.5rem 1.15rem 1.6rem; }
+    .block { padding: 1.45rem 1.15rem 1.55rem; }
+    h1 { max-width: none; }
+    .hero-sub { font-size: 0.98rem; }
+    .employee-grid,
+    .pair-grid,
+    .channel-grid,
+    .industry-grid,
+    .steps,
+    .price-grid { grid-template-columns: 1fr; }
+    .contact-inline { align-items: flex-start; }
+    .bottom-strip { padding: 1rem 1.15rem; }
+    .nav-links { gap: 0.55rem 0.8rem; }
+    .nav-links a { font-size: 0.84rem; }
+  }
+
+  @media (max-width: 520px) {
+    .hero-actions { align-items: stretch; }
+    .hero-actions a { width: 100%; }
+    .hero-tag { font-size: 0.65rem; letter-spacing: 0.06em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero-dot { animation: none; }
+    .btn-primary, .btn-secondary, .nav-cta { transition: none; }
   }
 </style>
 </head>
 <body id="top">
-
 <nav>
-  <a href="#top" class="nav-logo">Melchi AI</a>
+  <a href="/index.html" class="nav-logo">Melchi AI</a>
   <ul class="nav-links">
-    <li><a href="#why">Why AI Voice Agents</a></li>
-    <li><a href="#capabilities">Capabilities</a></li>
-    <li><a href="#testimonials">Testimonials</a></li>
-    <li><a href="#use-cases">Use Cases</a></li>
-    <li class="nav-email"><a href="ai-employee/">Email Employee</a></li>
-    <li><a href="#cta" class="nav-cta">Book a Demo</a></li>
+    <li><a href="/index.html">Home</a></li>
+    <li><a href="/products.html">Products</a></li>
+    <li><a href="/testimonials.html">Testimonials</a></li>
+    <li><a href="/contact.html" class="nav-cta">Contact</a></li>
   </ul>
 </nav>
 
@@ -700,252 +638,228 @@
   <div class="page-bg"></div>
   <div class="page-grid"></div>
 
-  <section class="hero-left hero-panel" id="overview">
+  <header class="hero">
     <div class="hero-tag">
-      <div class="hero-dot"></div>
-      Production-ready AI Voice Agents
+      <span class="hero-dot" aria-hidden="true"></span>
+      Melchi — AI Agency
     </div>
-    <h1>AI Voice Agents That Answer, Qualify, Book, and Support - 24/7</h1>
-    <p class="hero-sub">Give your business a voice that never sleeps. Our AI voice agents handle real customer conversations naturally, helping you capture more leads, reduce missed calls, automate repetitive tasks, and deliver faster support at scale.</p>
-    <p class="hero-sub">Whether you run a clinic, real estate office, restaurant, service business, or growing startup, our AI voice agents can answer calls, understand customer needs, take action, and keep your team focused on higher-value work.</p>
+    <h1>Your AI agency.</h1>
+    <p class="hero-sub"><strong>AI employees that answer your phones, handle your inbox, and follow up on leads.</strong></p>
+    <p class="hero-sub">We design, set up, and manage them so you can focus on your customers.</p>
     <div class="hero-actions">
-      <a href="contact.html" class="btn-primary">Book a Demo <span>→</span></a>
-      <a href="#capabilities" class="btn-secondary">See Capabilities <span>↓</span></a>
+      <a class="btn-primary" href="mailto:hello@melchi.io?subject=Free%20AI%20audit">Book a free AI audit <span aria-hidden="true">→</span></a>
+      <a class="btn-secondary" href="#services">See our AI employees <span aria-hidden="true">↓</span></a>
     </div>
-    <div class="hero-metrics">
-      <div class="metric">
-        <div class="metric-value">24/7</div>
-        <div class="metric-label">Always-On Coverage</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value">Instant</div>
-        <div class="metric-label">Call Response Time</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value">Higher</div>
-        <div class="metric-label">Lead Capture Rate</div>
-      </div>
-    </div>
-  </section>
+    <p class="reassure">You approve what goes out. Nothing sends without you.</p>
+  </header>
 
-  <section class="testimonials" id="why">
-    <div class="testimonials-header">
-      <h3>Why Businesses Choose Our AI Voice Agents</h3>
-    </div>
-    <p class="testimonial-quote">Most businesses lose opportunities because calls go unanswered, staff are busy, or customers have to wait too long. Our AI voice agents solve that by becoming your always-available front desk, sales assistant, and customer support representative.</p>
-    <p class="testimonial-quote">They can speak naturally with customers, collect information, schedule appointments, answer FAQs, qualify leads, follow up, and transfer calls when a human is needed.</p>
-  </section>
+  <section class="block" id="services" aria-labelledby="services-heading">
+    <p class="section-label">Services</p>
+    <h2 id="services-heading">AI employees, audits, and monthly management.</h2>
+    <p class="lead">Three ways to work with Melchi. Start with a free intro call, or go straight to an AI employee we set up for you.</p>
 
-  <section class="testimonials" id="testimonials">
-    <div class="testimonials-header">
-      <h3>What Clients Are Saying</h3>
-    </div>
-    <div class="testimonials-grid">
-      <article class="testimonial-card">
-        <p class="testimonial-quote">"We stopped losing after-hours calls almost overnight. The AI agent now books appointments while our team sleeps, and our front desk is no longer overwhelmed by Monday call spikes."</p>
-        <div class="testimonial-meta">
-          <span class="testimonial-name">Maria T.</span>
-          <span class="testimonial-role">Operations Manager, Wellness Clinic</span>
-        </div>
+    <article class="service-card service-wide">
+      <p class="kicker">Service</p>
+      <h3>Done-for-you AI employees</h3>
+      <p class="lead">We design the role, set it up around how you already work, and leave you in charge of anything a customer receives.</p>
+      <ul class="employee-grid">
+        <li class="employee-card">
+          <h3>AI receptionist / phone agent</h3>
+          <p>Melchi voice agents answer the call, qualify the caller, book appointments, and handle common questions about hours, services, pricing, and next steps. They follow up by phone, and when a person should take over they transfer the call and send your team a summary. After-hours calls included.</p>
+        </li>
+        <li class="employee-card">
+          <h3>AI email triage and drafts, with your approval</h3>
+          <p>Sorts the inbox and drafts replies for you to send. Nothing sends until you approve.</p>
+          <p class="card-links">
+            <a href="/ai-employee/">Real estate inbox →</a>
+            <a href="/doctors/">Practice inbox →</a>
+          </p>
+        </li>
+        <li class="employee-card">
+          <h3>AI lead follow-up via SMS and email</h3>
+          <p>Texts or emails new leads, and writes again if they go quiet, so the next conversation gets booked. You approve what is sent.</p>
+        </li>
+        <li class="employee-card">
+          <h3>AI IT support helpdesk</h3>
+          <p>Answers staff IT questions, helps with password resets and device issues, logs tickets, and escalates anything that needs a person.</p>
+        </li>
+        <li class="employee-card">
+          <h3>Custom agents for anything</h3>
+          <p>An AI employee for a role you describe. If the work repeats, we can set up an agent for it.</p>
+        </li>
+      </ul>
+    </article>
+
+    <div class="pair-grid">
+      <article class="service-card">
+        <p class="kicker">Service</p>
+        <h3>AI consulting and audits</h3>
+        <p>We map where time is wasted and recommend what to automate. The intro call is free and runs about 20 minutes. A full AI audit starts at $500.</p>
+        <p class="card-links"><a href="mailto:hello@melchi.io?subject=Free%20AI%20audit">Book the intro call →</a></p>
       </article>
-      <article class="testimonial-card">
-        <p class="testimonial-quote">"Lead quality improved within the first two weeks. The agent asks the same qualifying questions every time and sends our sales reps cleaner handoffs with context."</p>
-        <div class="testimonial-meta">
-          <span class="testimonial-name">Chris D.</span>
-          <span class="testimonial-role">Head of Sales, Realty Group</span>
-        </div>
-      </article>
-      <article class="testimonial-card">
-        <p class="testimonial-quote">Helped a lot with apponitemnt booking </p>
-        <div class="testimonial-meta">
-          <span class="testimonial-name"Thu Thoi.</span>
-          <span class="testimonial-role">Owner, #1 Haircuts</span>
-        </div>
+      <article class="service-card">
+        <p class="kicker">Service</p>
+        <h3>Managed AI</h3>
+        <p>We monitor, tune, and improve your AI employees every month, so they stay useful as the work changes. Managed AI employees start at $99/month.</p>
+        <p class="card-links"><a href="#pricing">See pricing →</a></p>
       </article>
     </div>
   </section>
 
-  <section class="testimonials" id="capabilities">
-    <div class="testimonials-header">
-      <h3>What Our AI Voice Agents Can Do</h3>
-    </div>
-
-    <h2>Answer Every Call Instantly</h2>
-    <p class="testimonial-quote">Never miss another customer. Your AI voice agent answers calls immediately, greets customers professionally, and guides them to the right solution.</p>
-    <p class="testimonial-role">Perfect for:</p>
-    <ul class="product-desc">
-      <li>Busy offices</li>
-      <li>After-hours calls</li>
-      <li>High call volume businesses</li>
-      <li>Small teams without full-time receptionists</li>
+  <section class="block highlight" id="front-office" aria-labelledby="front-office-heading">
+    <p class="section-label">AI Front Office</p>
+    <h2 id="front-office-heading">One AI team for every way customers reach you.</h2>
+    <p class="lead">Email, phone, an urgent text when something cannot wait, and a daily summary of what was handled. The phone side is a Melchi voice agent: it answers, qualifies, books, and hands off to a person.</p>
+    <ul class="channel-grid">
+      <li class="channel">
+        <p class="kicker">Email</p>
+        <h3>Inbox triage and drafts</h3>
+        <p>Sorts what came in and drafts the reply. It sends only with your approval.</p>
+      </li>
+      <li class="channel">
+        <p class="kicker">Phone</p>
+        <h3>Voice agent on the line</h3>
+        <p>Answers, qualifies, books, follows up, and transfers to a person with a summary when the call needs one.</p>
+      </li>
+      <li class="channel">
+        <p class="kicker">SMS</p>
+        <h3>Urgent SMS alerts</h3>
+        <p>A text to you when a call or message should not wait until you are back at the desk.</p>
+      </li>
+      <li class="channel">
+        <p class="kicker">Summary</p>
+        <h3>Daily summary</h3>
+        <p>One note on what the front office handled, so you can see the day without opening every thread.</p>
+      </li>
     </ul>
+    <p class="fine">AI Front Office starts at $299/month. <a href="#pricing">Pricing overview</a></p>
+  </section>
 
-    <h2>Book Appointments Automatically</h2>
-    <p class="testimonial-quote">Let customers schedule appointments without waiting for a staff member. The AI agent can check availability, collect details, confirm bookings, and send follow-up information.</p>
-    <p class="testimonial-role">Perfect for:</p>
-    <ul class="product-desc">
-      <li>Medical clinics</li>
-      <li>Dental offices</li>
-      <li>Salons and spas</li>
-      <li>Home service businesses</li>
-      <li>Consultants and agencies</li>
-    </ul>
-
-    <h2>Qualify Leads Before They Reach Your Team</h2>
-    <p class="testimonial-quote">Your AI voice agent asks the right questions, understands customer intent, and collects key information before sending qualified leads to your sales team.</p>
-    <p class="testimonial-role">Perfect for:</p>
-    <ul class="product-desc">
-      <li>Real estate agents</li>
-      <li>Insurance agencies</li>
-      <li>Law firms</li>
-      <li>Financial advisors</li>
-      <li>B2B sales teams</li>
-    </ul>
-
-    <h2>Handle Customer Support Questions</h2>
-    <p class="testimonial-quote">Reduce repetitive calls by letting AI answer common questions about pricing, hours, services, order status, policies, and next steps.</p>
-    <p class="testimonial-role">Perfect for:</p>
-    <ul class="product-desc">
-      <li>E-commerce businesses</li>
-      <li>Local service companies</li>
-      <li>SaaS companies</li>
-      <li>Restaurants</li>
-      <li>Education programs</li>
-    </ul>
-
-    <h2>Follow Up With Customers</h2>
-    <p class="testimonial-quote">AI voice agents can call leads, remind customers about appointments, confirm attendance, collect feedback, and re-engage people who showed interest but never booked.</p>
-    <p class="testimonial-role">Perfect for:</p>
-    <ul class="product-desc">
-      <li>Sales teams</li>
-      <li>Clinics</li>
-      <li>Gyms</li>
-      <li>Schools</li>
-      <li>Event businesses</li>
+  <section class="block" id="industries" aria-labelledby="industries-heading">
+    <p class="section-label">Industries</p>
+    <h2 id="industries-heading">Industries we serve</h2>
+    <p class="lead">The same agency work, set up around the calls, inbox, and follow-up those offices already have.</p>
+    <ul class="industry-grid">
+      <li class="industry-card">
+        <p class="kicker">Real estate</p>
+        <h3>Real estate</h3>
+        <p>Listing and buyer inquiries, showing times from the calendar, and follow-up when a lead goes quiet. Drafts wait for approval.</p>
+        <p class="card-links"><a href="/ai-employee/">Email Response Employee →</a></p>
+      </li>
+      <li class="industry-card">
+        <p class="kicker">Insurance</p>
+        <h3>Insurance agencies</h3>
+        <p>Home and auto. Voice agents take quote calls, email triage drafts replies, and lead follow-up keeps new inquiries moving.</p>
+      </li>
+      <li class="industry-card">
+        <p class="kicker">Home services</p>
+        <h3>Home services</h3>
+        <p>Plumbing, HVAC, roofing, and contractors. Phone agents collect job details, book service calls, and cover after-hours calls.</p>
+      </li>
+      <li class="industry-card">
+        <p class="kicker">Practices</p>
+        <h3>Medical and dental practices</h3>
+        <p>Sorts the inbox and drafts replies for staff to approve. It triages and drafts only. It does not give medical advice.</p>
+        <p class="card-links"><a href="/doctors/">Email triage for practices →</a></p>
+      </li>
+      <li class="industry-card">
+        <p class="kicker">Offices</p>
+        <h3>Law and accounting offices</h3>
+        <p>New client intake, consultation scheduling, and call routing. Email drafts wait for your approval.</p>
+      </li>
     </ul>
   </section>
 
-  <section class="testimonials" id="use-cases">
-    <div class="testimonials-header">
-      <h3>Customer Use Cases</h3>
-    </div>
-
-    <h2>Healthcare Clinics</h2>
-    <p class="testimonial-quote">AI voice agents help clinics answer patient calls, schedule appointments, send reminders, collect basic intake information, and reduce front desk workload.</p>
-    <p class="testimonial-role">Use cases:</p>
-    <ul class="product-desc">
-      <li>Appointment scheduling</li>
-      <li>Missed call recovery</li>
-      <li>Patient reminders</li>
-      <li>New patient intake</li>
-      <li>FAQ answering</li>
-    </ul>
-
-    <h2>Real Estate</h2>
-    <p class="testimonial-quote">Real estate teams can use AI voice agents to qualify buyers, respond to property inquiries, schedule showings, and follow up with leads automatically.</p>
-    <p class="testimonial-role">Use cases:</p>
-    <ul class="product-desc">
-      <li>Buyer qualification</li>
-      <li>Seller lead intake</li>
-      <li>Property inquiry responses</li>
-      <li>Showing scheduling</li>
-      <li>Lead follow-up</li>
-    </ul>
-
-    <h2>Home Services</h2>
-    <p class="testimonial-quote">Plumbers, electricians, HVAC companies, cleaning services, and contractors can use AI voice agents to answer calls, collect job details, provide estimates, and book service appointments.</p>
-    <p class="testimonial-role">Use cases:</p>
-    <ul class="product-desc">
-      <li>Emergency call handling</li>
-      <li>Service booking</li>
-      <li>Quote request intake</li>
-      <li>Customer follow-up</li>
-      <li>After-hours support</li>
-    </ul>
-
-    <h2>Restaurants</h2>
-    <p class="testimonial-quote">Restaurants can use AI voice agents to answer calls about hours, reservations, menu questions, catering, and large party bookings.</p>
-    <p class="testimonial-role">Use cases:</p>
-    <ul class="product-desc">
-      <li>Reservation handling</li>
-      <li>Menu questions</li>
-      <li>Catering inquiries</li>
-      <li>Location and hours</li>
-      <li>Event booking requests</li>
-    </ul>
-
-    <h2>Law Firms</h2>
-    <p class="testimonial-quote">Law firms can use AI voice agents to capture new client inquiries, collect case details, route calls, and schedule consultations.</p>
-    <p class="testimonial-role">Use cases:</p>
-    <ul class="product-desc">
-      <li>New client intake</li>
-      <li>Consultation scheduling</li>
-      <li>Practice area qualification</li>
-      <li>Call routing</li>
-      <li>After-hours lead capture</li>
-    </ul>
-
-    <h2>Education and Coaching</h2>
-    <p class="testimonial-quote">Schools, tutoring centers, coaches, and training programs can use AI voice agents to answer program questions, qualify students, book calls, and follow up with interested families.</p>
-    <p class="testimonial-role">Use cases:</p>
-    <ul class="product-desc">
-      <li>Program inquiries</li>
-      <li>Enrollment support</li>
-      <li>Parent questions</li>
-      <li>Trial class booking</li>
-      <li>Follow-up calls</li>
-    </ul>
+  <section class="block" id="how" aria-labelledby="how-heading">
+    <p class="section-label">How it works</p>
+    <h2 id="how-heading">From a free call to a managed AI employee.</h2>
+    <ol class="steps">
+      <li class="step">
+        <div class="step-num">Step 1</div>
+        <h3>Free AI audit call</h3>
+        <p>A 20-minute intro call. We look at your phones, inbox, and follow-up.</p>
+      </li>
+      <li class="step">
+        <div class="step-num">Step 2</div>
+        <h3>We build and set up in days</h3>
+        <p>Your AI employees, configured around the way you already work.</p>
+      </li>
+      <li class="step">
+        <div class="step-num">Step 3</div>
+        <h3>You approve everything</h3>
+        <p>Nothing sends without you.</p>
+      </li>
+      <li class="step">
+        <div class="step-num">Step 4</div>
+        <h3>We manage and improve it monthly</h3>
+        <p>We monitor, tune, and update the employees as the work changes.</p>
+      </li>
+    </ol>
   </section>
 
-  <section class="testimonials">
-    <h2>Built for Real Conversations</h2>
-    <p class="testimonial-quote">Our AI voice agents are designed to sound natural, understand context, and respond like a trained team member. They do not just follow a script - they listen, adapt, and help customers get what they need.</p>
-
-    <h2>Human Handoff When Needed</h2>
-    <p class="testimonial-quote">When a conversation requires a real person, the AI can transfer the call, send a summary, or notify your team with the customer's details and request.</p>
-
-    <h2>Easy to Set Up</h2>
-    <p class="testimonial-quote">We build your AI voice agent around your business. You provide your services, FAQs, workflow, booking process, and customer instructions. We turn that into a trained voice agent that is ready to handle calls for your business.</p>
-  </section>
-
-  <section class="testimonials">
-    <div class="testimonials-header">
-      <h3>Benefits</h3>
-    </div>
-    <ul class="product-desc">
-      <li>Capture more leads</li>
-      <li>Reduce missed calls</li>
-      <li>Save staff time</li>
-      <li>Improve response speed</li>
-      <li>Offer 24/7 availability</li>
-      <li>Automate repetitive conversations</li>
-      <li>Increase bookings and conversions</li>
-      <li>Deliver a better customer experience</li>
+  <section class="block" id="pricing" aria-labelledby="pricing-heading">
+    <p class="section-label">Pricing</p>
+    <h2 id="pricing-heading">Starting at</h2>
+    <p class="lead">Published starting prices. A full quote depends on the roles, inboxes, and phone lines you want covered.</p>
+    <ul class="price-grid">
+      <li class="price-card">
+        <p class="kicker">Audit</p>
+        <h3>AI audit</h3>
+        <div class="price-row">
+          <span class="price-amount">$500</span>
+        </div>
+        <p class="price-note">From $500. The 20-minute intro call is free.</p>
+      </li>
+      <li class="price-card">
+        <p class="kicker">Setup</p>
+        <h3>Setup</h3>
+        <div class="price-row">
+          <span class="price-amount">$500</span>
+        </div>
+        <p class="price-note">From $500 to build and set up your AI employees.</p>
+      </li>
+      <li class="price-card">
+        <p class="kicker">Monthly</p>
+        <h3>Managed AI employees</h3>
+        <div class="price-row">
+          <span class="price-amount">$99</span>
+          <span class="price-period">/month</span>
+        </div>
+        <p class="price-note">From $99/month. We monitor, tune, and improve them.</p>
+      </li>
+      <li class="price-card">
+        <p class="kicker">Bundle</p>
+        <h3>AI Front Office</h3>
+        <div class="price-row">
+          <span class="price-amount">$299</span>
+          <span class="price-period">/month</span>
+        </div>
+        <p class="price-note">From $299/month for email, phone, urgent SMS alerts, and a daily summary.</p>
+      </li>
     </ul>
-
-    <h2>Your Business, Always Available</h2>
-    <p class="testimonial-quote">Customers want fast answers. Our AI voice agents help your business respond instantly, day or night, without adding more staff.</p>
-    <p class="testimonial-quote">Turn every phone call into an opportunity.</p>
+    <p class="fine">Teams get a custom quote. Email <a href="mailto:hello@melchi.io?subject=Free%20AI%20audit">hello@melchi.io</a>.</p>
   </section>
 
-  <section class="bottom-strip" id="cta">
-    <div class="about-items">
-      <div class="about-item">
-        <div class="about-item-label">Call to Action</div>
-        <div class="about-item-value">Ready to build your AI voice agent?</div>
-      </div>
-      <div class="about-item">
-        <div class="about-item-label">Next Step</div>
-        <div class="about-item-value">Book a demo today and see how your business can answer more calls, save time, and convert more customers with AI-powered voice automation.</div>
-      </div>
-    </div>
-    <div class="contact-inline" id="contact">
-      <div class="contact-inline-label">Book a Demo</div>
-      <a href="contact.html" class="contact-email">Contact our team</a>
+  <section class="block cta-block" id="audit" aria-labelledby="audit-heading">
+    <p class="section-label">Next step</p>
+    <h2 id="audit-heading">Book a free AI audit.</h2>
+    <p class="lead">Tell us how customers reach you. We will map what an AI employee can take on. Email <a class="text-link" href="mailto:hello@melchi.io">hello@melchi.io</a>.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="mailto:hello@melchi.io?subject=Free%20AI%20audit">Book a free AI audit <span aria-hidden="true">→</span></a>
+      <a class="btn-secondary" href="mailto:hello@melchi.io">hello@melchi.io</a>
     </div>
   </section>
 
+  <footer class="bottom-strip">
+    <div class="about-item">
+      <div class="about-item-label">Melchi</div>
+      <div class="about-item-value"><a href="/index.html">Home</a> · <a href="/products.html">Products</a> · <a href="/testimonials.html">Testimonials</a> · <a href="/contact.html">Contact</a></div>
+    </div>
+    <div class="contact-inline">
+      <div class="contact-inline-label">Email</div>
+      <a class="contact-email" href="mailto:hello@melchi.io">hello@melchi.io</a>
+    </div>
+  </footer>
 </div>
-
 </body>
 </html>
